@@ -1,0 +1,5 @@
+/* Estilos base: mobile first. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+img { display: block; max-width: 100%; height: auto; }
+.container { width: min(100% - 2rem, 70rem); margin-inline: auto; }

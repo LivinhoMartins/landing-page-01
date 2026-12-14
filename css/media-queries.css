@@ -1,0 +1,4 @@
+/* Ajustes para telas maiores. Este CSS carrega depois do estilo base. */
+@media (min-width: 48rem) {
+  .container { width: min(100% - 4rem, 70rem); }
+}
