@@ -1,11 +1,21 @@
-# Landing Page 01
+# Lucas Martins | Landing page
 
-Base da primeira landing page do portfólio 99Freelas. HTML, CSS e JavaScript puros, sem dependências.
+[**Acessar a landing page do Lucas Martins ↗**](https://livinhomartins.github.io/landing-page-01/)
 
-- index.html: conteúdo e estrutura da página.
-- css/style.css: estilos base para celular.
-- css/media-queries.css: ajustes para telas maiores.
-- js/main.js: interações.
-- assets/imagens/: imagens e instruções de uso.
+Esta é a primeira landing page do portfólio de Lucas Martins no 99Freelas. O projeto está em desenvolvimento e usa HTML, CSS e JavaScript puros, com estilos pensados primeiro para celular e adaptados para telas maiores.
 
-No Codespace, rode 'python3 -m http.server 8000' no terminal e abra a porta 8000 na aba Ports (mantenha-a privada). Pare o servidor com Ctrl+C. O código inicial está sob licença MIT; confira as permissões dos materiais que for adicionar.
+## Estrutura do projeto
+
+- `index.html` — conteúdo e estrutura da página.
+- `css/style.css` — estilos base para celular.
+- `css/media-queries.css` — ajustes para telas maiores.
+- `js/main.js` — interações da página.
+- `assets/imagens/` — imagens e orientações de uso.
+
+## Como testar no Codespaces
+
+Na raiz do projeto, execute `python3 -m http.server 8000`. Na aba **Ports**, abra a porta **8000** e mantenha a visibilidade privada. Para encerrar o servidor, pressione `Ctrl+C`.
+
+## Licença
+
+O código inicial usa a licença MIT. Confira as permissões de uso de imagens e outros materiais antes de adicioná-los.
