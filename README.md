@@ -1,8 +1,8 @@
-# Lucas Martins | Landing page
+# Lukas Martins | Landing page
 
-[**Acessar a landing page do Lucas Martins ↗**](https://livinhomartins.github.io/landing-page-01/)
+[**Acessar a landing page do Lukas Martins ↗**](https://livinhomartins.github.io/landing-page-01/)
 
-Esta é a primeira landing page do portfólio de Lucas Martins no 99Freelas. O projeto está em desenvolvimento e usa HTML, CSS e JavaScript puros, com estilos pensados primeiro para celular e adaptados para telas maiores.
+Esta é a primeira landing page do portfólio de Lukas Martins no 99Freelas. O projeto está em desenvolvimento e usa HTML, CSS e JavaScript puros, com estilos pensados primeiro para celular e adaptados para telas maiores.
 
 ## Estrutura do projeto
 
