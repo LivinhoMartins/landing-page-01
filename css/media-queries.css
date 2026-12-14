@@ -1,4 +1,33 @@
-/* Ajustes para telas maiores. Este CSS carrega depois do estilo base. */
-@media (min-width: 48rem) {
-  .container { width: min(100% - 4rem, 70rem); }
+/* Carregado depois de style.css. Só entram aqui os ajustes por largura.
+   As faixas medem a área do navegador, não o aparelho nem suas polegadas.
+   Os valores em px são aproximados com a fonte padrão de 16 px. */
+
+/* 1. Celular: layout padrão. As regras abaixo só substituem o que muda. */
+@media screen {
+  .container {
+    width: min(100% - 1.5rem, 70rem);
+  }
+}
+
+/* 2. Tablet: a partir de 48rem (~768 px). */
+@media screen and (min-width: 48rem) {
+  .container {
+    width: min(100% - 4rem, 70rem);
+  }
+}
+
+/* 3. Notebook e computador: a partir de 64rem (~1024 px). */
+@media screen and (min-width: 64rem) {
+  .container {
+    width: min(100% - 6rem, 76rem);
+  }
+}
+
+/* 4. TV e monitores largos: a partir de 100rem (~1600 px).
+   Mais respiro nas bordas e texto maior para ler de longe. */
+@media screen and (min-width: 100rem) {
+  .container {
+    width: min(100% - 10rem, 84rem);
+    font-size: 1.25rem;
+  }
 }
