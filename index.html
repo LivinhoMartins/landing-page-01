@@ -1,18 +1,1124 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Landing Page 01</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/media-queries.css">
-  <script src="./js/main.js" defer></script>
-</head>
-<body>
-  <main class="container" id="conteudo">
-    <h1>Landing Page 01</h1>
-    <!-- Troque o título e adicione aqui as seções da página. -->
-    <!-- Exemplo de imagem: <img src="./assets/imagens/capa.webp" alt="Descrição da imagem"> -->
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="Desenvolvimento, edição e atualização de planilhas personalizadas em Excel. Soluções para gestão, vendas, precificação e organização empresarial."
+    />
+
+    <meta name="theme-color" content="#107c41" />
+
+    <title>Lukas Martins | Soluções em Excel</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/media-queries.css" />
+
+    <!-- JAVASCRIPT -->
+    <script src="./js/main.js" defer></script>
+  </head>
+
+  <body class="excel-page">
+    <!-- ACESSIBILIDADE -->
+
+    <a class="skip-link" href="#conteudo"> Pular para o conteúdo </a>
+
+    <!-- ========================================
+       01. BIBLIOTECA DE ÍCONES SVG
+  ========================================= -->
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      class="svg-library"
+    >
+      <defs>
+        <symbol id="icon-grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+        </symbol>
+
+        <symbol id="icon-chart" viewBox="0 0 24 24">
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-5 4 3 6-7" />
+        </symbol>
+
+        <symbol id="icon-finance" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M15 8h-5a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H9M12 6v12" />
+        </symbol>
+
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="M5 12l4 4L19 6" />
+        </symbol>
+
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+          <path d="M4 12h15M13 6l6 6-6 6" />
+        </symbol>
+
+        <symbol id="icon-edit" viewBox="0 0 24 24">
+          <path d="M4 20l4-1L20 7l-4-4L4 15z" />
+          <path d="M13 6l5 5" />
+        </symbol>
+
+        <symbol id="icon-box" viewBox="0 0 24 24">
+          <path d="M3 7l9-4 9 4v10l-9 4-9-4z" />
+          <path d="M3 7l9 4 9-4M12 11v10" />
+        </symbol>
+
+        <symbol id="icon-calendar" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M7 3v4M17 3v4M3 10h18" />
+        </symbol>
+
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path d="M12 3v13M7 11l5 5 5-5" />
+          <path d="M4 17v4h16v-4" />
+        </symbol>
+
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ========================================
+       02. HEADER
+  ========================================= -->
+
+    <header class="site-header" id="topo">
+      <div class="container header-inner">
+        <a class="brand" href="#topo">
+          <span class="brand-icon">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-grid"></use>
+            </svg>
+          </span>
+
+          <span class="brand-text">
+            <strong>Lukas Martins</strong>
+            <small>Soluções em Excel</small>
+          </span>
+        </a>
+
+        <!-- NAVEGAÇÃO -->
+
+        <nav
+          class="site-nav"
+          id="menu-principal"
+          aria-label="Navegação principal"
+        >
+          <a href="#solucoes">Soluções</a>
+          <a href="#demonstracao">Demonstração</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#processo">Como funciona</a>
+        </nav>
+
+        <!-- CTA HEADER -->
+
+        <a
+          class="button button-primary header-cta"
+          href="#orcamento"
+          data-effect="shine"
+        >
+          Solicitar orçamento
+
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-arrow"></use>
+          </svg>
+        </a>
+
+        <!-- MENU MOBILE -->
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-controls="menu-principal"
+          aria-expanded="false"
+          hidden
+        >
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-menu"></use>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ========================================
+         03. HERO — PRIMEIRA DOBRA
+    ========================================= -->
+
+      <section class="hero section" id="inicio" aria-labelledby="hero-title">
+        <!-- CAMADAS DECORATIVAS -->
+
+        <div class="hero-background" aria-hidden="true">
+          <div class="hero-grid-pattern"></div>
+
+          <div class="hero-glow hero-glow-one"></div>
+
+          <div class="hero-glow hero-glow-two"></div>
+
+          <!-- CANVAS OPCIONAL PARA EFEITOS -->
+
+          <canvas
+            class="hero-canvas"
+            id="hero-canvas"
+            data-effect="particles"
+          ></canvas>
+        </div>
+
+        <div class="container hero-grid">
+          <!-- TEXTO PRINCIPAL -->
+
+          <div class="hero-content" data-reveal="blur">
+            <div class="eyebrow hero-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+
+              Desenvolvimento personalizado em Excel
+            </div>
+
+            <h1 id="hero-title">
+              Seus dados.
+
+              <span class="text-highlight"> Sob controle. </span>
+            </h1>
+
+            <p class="hero-description">
+              Planilhas inteligentes, personalizadas e desenvolvidas para
+              simplificar processos, organizar informações e transformar números
+              em decisões.
+            </p>
+
+            <!-- BOTÕES PRINCIPAIS -->
+
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                href="#orcamento"
+                data-effect="shine"
+              >
+                Quero minha planilha
+
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-arrow"></use>
+                </svg>
+              </a>
+
+              <a class="button button-secondary" href="#demonstracao">
+                Ver demonstração
+              </a>
+            </div>
+
+            <!-- BENEFÍCIOS RÁPIDOS -->
+
+            <ul class="hero-benefits">
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+                Arquivos editáveis
+              </li>
+
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+                Fórmulas personalizadas
+              </li>
+
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check"></use>
+                </svg>
+                Soluções sob medida
+              </li>
+            </ul>
+          </div>
+
+          <!-- COMPOSIÇÃO VISUAL PRINCIPAL -->
+
+          <figure class="hero-visual" data-reveal="blur">
+            <!--
+            FUTURA IMAGEM PRINCIPAL:
+            ./assets/imagens/hero-excel.png
+
+            Notebook ou monitor recortado.
+            Inserir após a criação do PNG transparente.
+          -->
+
+            <div class="hero-dashboard">
+              <div class="dashboard-header">
+                <span>Controle de precificação</span>
+
+                <span class="dashboard-status"> Exemplo demonstrativo </span>
+              </div>
+
+              <!-- PRÉVIA DE PLANILHA -->
+
+              <div class="spreadsheet-preview">
+                <table class="spreadsheet-table">
+                  <caption>
+                    Exemplo de precificação de produtos
+                  </caption>
+
+                  <thead>
+                    <tr>
+                      <th scope="col">Produto</th>
+                      <th scope="col">Custo</th>
+                      <th scope="col">Preço</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <th scope="row">Produto A</th>
+                      <td>R$ 60,00</td>
+                      <td>R$ 85,71</td>
+                    </tr>
+
+                    <tr>
+                      <th scope="row">Produto B</th>
+                      <td>R$ 80,00</td>
+                      <td>R$ 114,29</td>
+                    </tr>
+
+                    <tr>
+                      <th scope="row">Produto C</th>
+                      <td>R$ 120,00</td>
+                      <td>R$ 171,43</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- GRÁFICO SVG -->
+
+              <svg
+                class="dashboard-chart"
+                viewBox="0 0 300 120"
+                aria-hidden="true"
+              >
+                <path class="chart-grid" d="M0 30H300M0 60H300M0 90H300" />
+
+                <path
+                  class="chart-area"
+                  d="M0 100L50 80L100 85L150 45L200 55L250 25L300 10V120H0Z"
+                />
+
+                <path
+                  class="chart-line"
+                  d="M0 100L50 80L100 85L150 45L200 55L250 25L300 10"
+                  fill="none"
+                  data-effect="draw"
+                />
+              </svg>
+            </div>
+
+            <!-- INDICADORES FLUTUANTES -->
+
+            <div class="floating-card floating-margin" data-effect="float">
+              <span>Margem-alvo</span>
+              <strong>20%</strong>
+            </div>
+
+            <div class="floating-card floating-price" data-effect="float">
+              <span>Preço sugerido</span>
+              <strong>R$ 85,71</strong>
+            </div>
+
+            <div class="floating-card floating-formula" data-effect="float">
+              <span>Fórmula de exemplo</span>
+              <code>=B2/(1-C2-D2)</code>
+            </div>
+
+            <figcaption>Visual demonstrativo com dados fictícios.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========================================
+         04. FAIXA DE ESPECIALIDADES
+    ========================================= -->
+
+      <section class="capability-strip" aria-label="Especialidades">
+        <div class="container capability-inner">
+          <span>Criação de planilhas</span>
+
+          <span>Correção de fórmulas</span>
+
+          <span>Dashboards</span>
+
+          <span>Atualização de arquivos</span>
+
+          <span>Organização de dados</span>
+        </div>
+      </section>
+
+      <!-- ========================================
+         05. SOLUÇÕES E SERVIÇOS
+    ========================================= -->
+
+      <section
+        class="section solutions-section"
+        id="solucoes"
+        aria-labelledby="solutions-title"
+      >
+        <div class="container">
+          <header class="section-heading" data-reveal="blur">
+            <span class="eyebrow"> Soluções personalizadas </span>
+
+            <h2 id="solutions-title">
+              Diferentes necessidades.
+              <span class="text-highlight"> Uma solução sob medida. </span>
+            </h2>
+
+            <p>
+              Da criação de uma nova planilha à atualização daquele arquivo que
+              você utiliza todos os dias.
+            </p>
+          </header>
+
+          <div class="service-grid" data-stagger>
+            <!-- PRECIFICAÇÃO -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-finance"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">A1</span>
+
+              <h3>Precificação e markup</h3>
+
+              <p>
+                Organize custos, taxas e margens para calcular preços de venda.
+              </p>
+
+              <a class="text-link" href="#demonstracao">
+                Experimentar demonstração →
+              </a>
+            </article>
+
+            <!-- CONTROLE FINANCEIRO -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-chart"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">A2</span>
+
+              <h3>Controle financeiro</h3>
+
+              <p>Acompanhe receitas, despesas, vencimentos e fluxo de caixa.</p>
+
+              <details class="service-details">
+                <summary>Conhecer possibilidades</summary>
+
+                <p>
+                  Contas a pagar e receber, controles gerenciais e
+                  acompanhamento mensal.
+                </p>
+              </details>
+            </article>
+
+            <!-- DASHBOARDS -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-chart"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">A3</span>
+
+              <h3>Dashboards de vendas</h3>
+
+              <p>
+                Transforme registros comerciais em gráficos e indicadores
+                visuais.
+              </p>
+
+              <details class="service-details">
+                <summary>Conhecer possibilidades</summary>
+
+                <p>
+                  Indicadores por período, produto, categoria e desempenho
+                  comercial.
+                </p>
+              </details>
+            </article>
+
+            <!-- ESTOQUE -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-box"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">B1</span>
+
+              <h3>Controle de estoque</h3>
+
+              <p>Organize produtos, movimentações, entradas e saídas.</p>
+
+              <details class="service-details">
+                <summary>Conhecer possibilidades</summary>
+
+                <p>
+                  Cadastro de produtos, controle de quantidades e alertas
+                  visuais.
+                </p>
+              </details>
+            </article>
+
+            <!-- PROJETOS -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-calendar"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">B2</span>
+
+              <h3>Gestão de projetos</h3>
+
+              <p>Acompanhe tarefas, responsáveis, cronogramas e prazos.</p>
+
+              <details class="service-details">
+                <summary>Conhecer possibilidades</summary>
+
+                <p>
+                  Cronogramas visuais, acompanhamento de atividades e
+                  indicadores de progresso.
+                </p>
+              </details>
+            </article>
+
+            <!-- ATUALIZAÇÃO -->
+
+            <article
+              class="service-card"
+              data-reveal="up"
+              data-effect="mouse-glow"
+            >
+              <div class="service-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-edit"></use>
+                </svg>
+              </div>
+
+              <span class="cell-tag">B3</span>
+
+              <h3>Edição e atualização</h3>
+
+              <p>Aprimore sua planilha atual sem precisar começar do zero.</p>
+
+              <details class="service-details">
+                <summary>Conhecer possibilidades</summary>
+
+                <p>
+                  Correção de fórmulas, reorganização de informações e ajustes
+                  de apresentação.
+                </p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         06. DEMONSTRAÇÃO INTERATIVA
+    ========================================= -->
+
+      <section
+        class="section demo-section"
+        id="demonstracao"
+        aria-labelledby="demo-title"
+      >
+        <div class="container demo-grid">
+          <div class="demo-content" data-reveal="blur">
+            <span class="eyebrow"> Excel na prática </span>
+
+            <h2 id="demo-title">
+              Experimente.
+              <span class="text-highlight"> Altere. Calcule. </span>
+            </h2>
+
+            <p>
+              Veja como uma planilha de precificação transforma custos e
+              percentuais em informações úteis para seu negócio.
+            </p>
+
+            <p>
+              Informe o custo de um produto, as taxas sobre a venda e a margem
+              desejada.
+            </p>
+
+            <p class="demo-disclaimer">
+              Simulação simplificada, com finalidade demonstrativa e sem
+              orientação fiscal.
+            </p>
+          </div>
+
+          <!-- CALCULADORA -->
+
+          <div class="calculator" id="pricing-calculator" data-reveal="up">
+            <header class="calculator-header">
+              <h3>Simulador de precificação</h3>
+
+              <span>Modelo demonstrativo</span>
+            </header>
+
+            <fieldset
+              class="calculator-inputs"
+              aria-describedby="calculator-help"
+            >
+              <legend>Parâmetros</legend>
+
+              <p id="calculator-help">
+                A soma das taxas e da margem deve ser inferior a 100%.
+              </p>
+
+              <div class="input-group">
+                <label for="cost"> Custo do produto </label>
+
+                <input
+                  type="number"
+                  id="cost"
+                  name="cost"
+                  value="60"
+                  min="0.01"
+                  step="0.01"
+                  inputmode="decimal"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="fee"> Taxas sobre a venda (%) </label>
+
+                <input
+                  type="number"
+                  id="fee"
+                  name="fee"
+                  value="10"
+                  min="0"
+                  max="99.99"
+                  step="0.01"
+                  inputmode="decimal"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="margin"> Margem desejada (%) </label>
+
+                <input
+                  type="number"
+                  id="margin"
+                  name="margin"
+                  value="20"
+                  min="0"
+                  max="99.99"
+                  step="0.01"
+                  inputmode="decimal"
+                  required
+                />
+              </div>
+            </fieldset>
+
+            <!-- RESULTADOS -->
+
+            <div
+              class="calculator-results"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div class="result-card result-primary">
+                <span>Preço sugerido</span>
+
+                <output id="price-result" for="cost fee margin">
+                  R$ 85,71
+                </output>
+              </div>
+
+              <div class="result-card">
+                <span>Valor após custos e taxas</span>
+
+                <output id="profit-result" for="cost fee margin">
+                  R$ 17,14
+                </output>
+              </div>
+
+              <div class="result-card">
+                <span>Markup</span>
+
+                <output id="markup-result" for="cost fee margin">
+                  42,86%
+                </output>
+              </div>
+            </div>
+
+            <!-- MENSAGENS -->
+
+            <p class="calculator-error" id="calc-error" role="status"></p>
+
+            <!-- BOTÕES -->
+
+            <div class="calculator-actions">
+              <button
+                class="button button-primary"
+                id="calculate-price"
+                type="button"
+                data-action="calculate-price"
+                disabled
+              >
+                Calcular preço
+              </button>
+
+              <button
+                class="button button-secondary"
+                id="reset-calculator"
+                type="button"
+                data-action="reset-calculator"
+                disabled
+              >
+                Restaurar valores
+              </button>
+            </div>
+
+            <p id="calc-note">
+              Resultado ilustrativo. Interatividade em integração.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         07. PORTFÓLIO DE PLANILHAS
+    ========================================= -->
+
+      <section
+        class="section portfolio-section"
+        id="portfolio"
+        aria-labelledby="portfolio-title"
+      >
+        <div class="container">
+          <header class="section-heading" data-reveal="blur">
+            <span class="eyebrow"> Portfólio </span>
+
+            <h2 id="portfolio-title">
+              Conheça nossas
+              <span class="text-highlight"> soluções na prática. </span>
+            </h2>
+
+            <p>
+              Projetos demonstrativos que apresentam diferentes possibilidades
+              de desenvolvimento em Excel.
+            </p>
+          </header>
+
+          <div class="portfolio-grid">
+            <!-- CASE 01 -->
+
+            <article class="portfolio-card" data-reveal="up">
+              <div class="portfolio-image">
+                <!--
+                FUTURA CAPTURA REAL:
+                ./assets/imagens/planilha-precificacao.webp
+              -->
+
+                <span class="portfolio-placeholder">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-grid"></use>
+                  </svg>
+
+                  Prévia de precificação
+                </span>
+              </div>
+
+              <div class="portfolio-content">
+                <span class="portfolio-category">
+                  Precificação · Em desenvolvimento
+                </span>
+
+                <h3>Controle de preços e margens</h3>
+
+                <p>
+                  Planilha projetada para organizar custos, taxas e preços
+                  sugeridos.
+                </p>
+
+                <a class="button button-secondary" href="#demonstracao">
+                  Ver demonstração
+                </a>
+
+                <!--
+                Inserir botão de download somente
+                após a criação e validação do XLSX.
+              --></div>
+            </article>
+
+            <!-- CASE 02 -->
+
+            <article class="portfolio-card" data-reveal="up">
+              <div class="portfolio-image">
+                <!--
+                FUTURA CAPTURA REAL:
+                ./assets/imagens/dashboard-vendas.webp
+              -->
+
+                <span class="portfolio-placeholder">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-chart"></use>
+                  </svg>
+
+                  Prévia de dashboard
+                </span>
+              </div>
+
+              <div class="portfolio-content">
+                <span class="portfolio-category">
+                  Dashboard · Projeto planejado
+                </span>
+
+                <h3>Dashboard comercial</h3>
+
+                <p>
+                  Modelo visual para acompanhamento de vendas, metas e
+                  indicadores.
+                </p>
+              </div>
+            </article>
+
+            <!-- CASE 03 -->
+
+            <article class="portfolio-card" data-reveal="up">
+              <div class="portfolio-image">
+                <!--
+                FUTURA CAPTURA REAL:
+                ./assets/imagens/gestao-projetos.webp
+              -->
+
+                <span class="portfolio-placeholder">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-calendar"></use>
+                  </svg>
+
+                  Prévia de cronograma
+                </span>
+              </div>
+
+              <div class="portfolio-content">
+                <span class="portfolio-category">
+                  Gestão · Projeto planejado
+                </span>
+
+                <h3>Gestão de projetos</h3>
+
+                <p>
+                  Controle de tarefas, responsáveis, prazos e progresso das
+                  atividades.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         08. PROCESSO DE DESENVOLVIMENTO
+    ========================================= -->
+
+      <section
+        class="section process-section"
+        id="processo"
+        aria-labelledby="process-title"
+      >
+        <div class="container">
+          <header class="section-heading" data-reveal="blur">
+            <span class="eyebrow"> Nosso processo </span>
+
+            <h2 id="process-title">
+              Da sua ideia
+              <span class="text-highlight"> à solução final. </span>
+            </h2>
+          </header>
+
+          <ol class="process-grid" data-stagger>
+            <li class="process-card" data-reveal="up">
+              <span class="process-number">01</span>
+
+              <h3>Entendimento</h3>
+
+              <p>Identificamos sua necessidade, seus dados e objetivos.</p>
+            </li>
+
+            <li class="process-card" data-reveal="up">
+              <span class="process-number">02</span>
+
+              <h3>Desenvolvimento</h3>
+
+              <p>Criamos a estrutura, as fórmulas e a organização visual.</p>
+            </li>
+
+            <li class="process-card" data-reveal="up">
+              <span class="process-number">03</span>
+
+              <h3>Validação</h3>
+
+              <p>Conferimos cálculos, funcionamento e requisitos combinados.</p>
+            </li>
+
+            <li class="process-card" data-reveal="up">
+              <span class="process-number">04</span>
+
+              <h3>Entrega</h3>
+
+              <p>
+                Você recebe a planilha editável e as orientações necessárias.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========================================
+         09. SOBRE O PROFISSIONAL
+    ========================================= -->
+
+      <section
+        class="section about-section"
+        id="sobre"
+        aria-labelledby="about-title"
+      >
+        <div class="container about-grid">
+          <div class="about-visual" data-reveal="blur">
+            <!--
+            FUTURO RETRATO:
+            ./assets/imagens/lukas-martins.png
+
+            Fotografia real com fundo transparente.
+          --></div>
+
+          <div class="about-content" data-reveal="up">
+            <span class="eyebrow"> Quem desenvolve </span>
+
+            <h2 id="about-title">
+              Olá, sou
+              <span class="text-highlight"> Lukas Martins. </span>
+            </h2>
+
+            <p>
+              Minha experiência com vendas e conteúdo digital me ajuda a
+              compreender a importância de informações organizadas e ferramentas
+              que realmente funcionam no dia a dia.
+            </p>
+
+            <p>
+              Meu objetivo é desenvolver soluções que combinem funcionalidade,
+              organização, clareza visual e praticidade.
+            </p>
+
+            <a class="button button-primary" href="#orcamento">
+              Conhecer meu trabalho
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         10. PERGUNTAS FREQUENTES
+    ========================================= -->
+
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-grid">
+          <header class="section-heading" data-reveal="up">
+            <span class="eyebrow"> FAQ </span>
+
+            <h2 id="faq-title">Perguntas frequentes.</h2>
+
+            <p>Conheça os detalhes antes de iniciar seu próximo projeto.</p>
+          </header>
+
+          <div class="faq-list" data-reveal="up">
+            <details class="faq-item">
+              <summary>Você cria planilhas do zero?</summary>
+
+              <p>
+                Sim. A estrutura pode ser desenvolvida de acordo com os
+                objetivos e requisitos definidos para cada projeto.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Você pode atualizar uma planilha existente?</summary>
+
+              <p>
+                Sim. Após analisar o arquivo, podemos definir os ajustes de
+                fórmulas, organização e apresentação.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Receberei um arquivo editável?</summary>
+
+              <p>
+                Sim, conforme o formato e a versão do Excel definidos no
+                projeto.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Você também trabalha com Google Planilhas?</summary>
+
+              <p>
+                Essa possibilidade pode ser avaliada. Os recursos e fórmulas
+                precisam ser conferidos na plataforma escolhida.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Quanto custa uma planilha personalizada?</summary>
+
+              <p>
+                O orçamento depende da quantidade de abas, fórmulas, dados,
+                complexidade e testes necessários.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+         11. CHAMADA FINAL
+    ========================================= -->
+
+      <section
+        class="section final-cta"
+        id="orcamento"
+        aria-labelledby="cta-title"
+      >
+        <div class="cta-background" aria-hidden="true">
+          <div class="cta-grid-pattern"></div>
+
+          <div class="cta-glow"></div>
+        </div>
+
+        <div class="container cta-content" data-reveal="blur">
+          <span class="eyebrow"> Seu próximo projeto começa aqui </span>
+
+          <h2 id="cta-title">
+            Transforme sua necessidade em uma solução inteligente.
+          </h2>
+
+          <p>
+            Conte o que você precisa organizar, calcular ou acompanhar. Cada
+            projeto começa com uma necessidade real.
+          </p>
+
+          <details class="project-brief">
+            <summary class="button button-primary" data-effect="shine">
+              Preparar meu projeto
+            </summary>
+
+            <div class="brief-content">
+              <h3>Informações para seu orçamento</h3>
+
+              <ul>
+                <li>Objetivo da planilha.</li>
+
+                <li>Principais dados e cálculos.</li>
+
+                <li>Arquivo existente, se houver.</li>
+
+                <li>Versão do Excel utilizada.</li>
+
+                <li>Prazo desejado.</li>
+              </ul>
+
+              <p>
+                Envie essas informações pelo canal autorizado de contratação.
+                Esta página demonstrativa não coleta dados.
+              </p>
+            </div>
+          </details>
+
+          <a class="button button-secondary" href="#portfolio">
+            Explorar portfólio
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================
+       12. FOOTER
+  ========================================= -->
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <strong>Lukas Martins</strong>
+
+          <p>Soluções personalizadas em Excel.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navegação do rodapé">
+          <a href="#solucoes">Soluções</a>
+
+          <a href="#portfolio">Portfólio</a>
+
+          <a href="#faq">Perguntas frequentes</a>
+
+          <a href="#topo">Voltar ao topo ↑</a>
+        </nav>
+
+        <div class="footer-legal">
+          <p>
+            Projeto demonstrativo independente, sem vínculo com a Microsoft.
+          </p>
+
+          <p>Dados e exemplos fictícios.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
