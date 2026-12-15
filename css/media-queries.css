@@ -1,33 +1,79 @@
-/* Carregado depois de style.css. Só entram aqui os ajustes por largura.
-   As faixas medem a área do navegador, não o aparelho nem suas polegadas.
-   Os valores em px são aproximados com a fonte padrão de 16 px. */
-
-/* 1. Celular: layout padrão. As regras abaixo só substituem o que muda. */
-@media screen {
-  .container {
-    width: min(100% - 1.5rem, 70rem);
-  }
+/* V1.1 — ajustes responsivos. Carregado após style.css. */
+@media (max-width: 1199px) {
+  .header-inner { gap: 16px; }
+  .site-nav { gap: 16px; }
+  .hero-grid { gap: 32px; }
+  .process-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-
-/* 2. Tablet: a partir de 48rem (~768 px). */
-@media screen and (min-width: 48rem) {
-  .container {
-    width: min(100% - 4rem, 70rem);
-  }
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 82px; }
+  .header-inner { min-height: 70px; position: relative; flex-wrap: nowrap; gap: 12px; }
+  .brand { margin-right: auto; }
+  .header-cta { display: none; }
+  .menu-toggle { flex: 0 0 44px; width: 44px; height: 44px; }
+  .site-nav { position: absolute; top: calc(100% + 8px); right: 0; width: min(280px,100%); max-height: calc(100dvh - 100px); overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px; background: white; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-large); }
+  .site-nav.is-open { animation: menu-enter 320ms cubic-bezier(.22,1,.36,1) both; }
+  .site-nav a { padding: 12px 14px; border-radius: 8px; }
+  .site-nav a:hover, .site-nav a.is-active { background: var(--light-green); }
+  .site-nav a::after { display: none; }
+  html:not([data-excel-ready]) .header-inner { flex-wrap: wrap; }
+  html:not([data-excel-ready]) .site-nav { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; box-shadow: none; }
+  .hero { min-height: auto; padding-block: 70px; }
+  .hero-grid, .demo-grid, .about-grid, .faq-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
+  .hero-content, .demo-content, .about-content { max-width: 700px; }
+  .hero-visual { width: min(100%,620px); justify-self: center; }
+  .service-grid, .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-card { min-height: 0; }
+  .about-visual { min-height: 240px; }
+  .faq-grid .section-heading { margin-bottom: 0; }
+  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-
-/* 3. Notebook e computador: a partir de 64rem (~1024 px). */
-@media screen and (min-width: 64rem) {
-  .container {
-    width: min(100% - 6rem, 76rem);
-  }
+@keyframes menu-enter { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) {
+  .container { width: calc(100% - 36px); }
+  .section { padding-block: 58px; }
+  .hero { padding-block: 46px 58px; }
+  .hero h1 { font-size: clamp(2.65rem,9vw,4rem); }
+  .hero-badge { max-width: 100%; font-size: .62rem; letter-spacing: .6px; }
+  .hero-description { margin-top: 18px; }
+  .hero-actions { margin-top: 24px; }
+  .hero-benefits { gap: 10px 14px; margin-top: 22px; }
+  .hero-visual { padding-block: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .hero-dashboard { grid-column: 1/-1; padding: 16px; transform: none; border-radius: 20px; }
+  .floating-card { position: static; min-width: 0; padding: 12px; animation: none; }
+  .floating-card strong { font-size: 1.25rem; }
+  .floating-formula { grid-column: 1/-1; }
+  .hero-visual figcaption { grid-column: 1/-1; margin-top: 2px; }
+  .dashboard-header { margin-bottom: 12px; }
+  .spreadsheet-table th, .spreadsheet-table td { padding: 9px 7px; }
+  .capability-inner { justify-content: flex-start; gap: 10px 18px; }
+  .section-heading { margin-bottom: 28px; }
+  .section-heading h2, .demo-content h2, .about-content h2, .cta-content h2 { letter-spacing: -1px; }
+  .service-grid, .portfolio-grid, .process-grid, .footer-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .service-card, .process-card { padding: 22px; }
+  .service-card { gap: 12px; }
+  .process-number { margin-bottom: 12px; font-size: 2rem; }
+  .portfolio-content { padding: 20px; }
+  .calculator { padding: 20px; border-radius: 20px; }
+  .calculator-actions .button { flex-basis: 100%; }
+  .faq-item summary { padding: 16px; }
+  .faq-item p { padding: 0 16px 18px; }
+  .about-visual { min-height: 220px; }
+  .footer-grid { gap: 22px; }
 }
-
-/* 4. TV e monitores largos: a partir de 100rem (~1600 px).
-   Mais respiro nas bordas e texto maior para ler de longe. */
-@media screen and (min-width: 100rem) {
-  .container {
-    width: min(100% - 10rem, 84rem);
-    font-size: 1.25rem;
-  }
+@media (max-width: 420px) {
+  .container { width: calc(100% - 28px); }
+  .header-inner { min-height: 64px; }
+  .brand-icon { width: 38px; height: 38px; }
+  .brand-text strong { font-size: .93rem; }
+  .brand-text small { font-size: .7rem; }
+  .hero-actions .button { flex: 1 1 100%; }
+  .hero-dashboard { padding: 12px; }
+  .spreadsheet-table { font-size: .71rem; }
+  .spreadsheet-table th, .spreadsheet-table td { padding: 8px 5px; }
+  .calculator-results { grid-template-columns: minmax(0,1fr); }
+  .calculator { padding: 16px; }
+  .floating-card strong { font-size: 1.1rem; }
+  .brief-content { padding: 18px; }
 }
+@media (prefers-reduced-motion: reduce) { .site-nav.is-open { animation: none; } }

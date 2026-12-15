@@ -27,12 +27,12 @@
     },
 
     particles: {
-      desktop: 42,
-      mobile: 16,
+      desktop: 64,
+      mobile: 24,
 
       fps: 30,
 
-      connectionDistance: 105,
+      connectionDistance: 125,
 
       mouseRadius: 115,
 
@@ -42,8 +42,8 @@
     },
 
     tilt: {
-      maxRotation: 7,
-      smoothing: 0.09,
+      maxRotation: 4,
+      smoothing: 0.065,
     },
 
     calculator: {
@@ -195,6 +195,10 @@
     });
 
     document.documentElement.classList.add("reveal-ready");
+    elements.forEach(element => element.addEventListener("focusin", () => {
+      element.classList.add("is-visible");
+      observer.unobserve(element);
+    }));
 
     /* ALTERAÇÃO DE PREFERÊNCIA DE MOVIMENTO */
 
@@ -467,9 +471,9 @@
 
         vy: Math.sin(angle) * speed,
 
-        radius: random(0.8, 2.1),
+        radius: random(1.1, 2.5),
 
-        opacity: random(0.18, 0.65),
+        opacity: random(0.40, 0.85),
 
         phase: random(0, Math.PI * 2),
       };
@@ -608,7 +612,7 @@
 
           if (distance > maximumDistance) continue;
 
-          const opacity = (1 - distance / maximumDistance) * 0.11;
+          const opacity = (1 - distance / maximumDistance) * 0.20;
 
           ctx.beginPath();
 
@@ -1054,7 +1058,7 @@
       return;
     }
 
-    const breakpoint = window.matchMedia("(max-width: 900px)");
+    const breakpoint = window.matchMedia("(max-width: 1023px)");
 
     function closeMenu() {
       toggle.setAttribute(
