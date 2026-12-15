@@ -2,7 +2,7 @@
    LUKAS MARTINS | SOLUÇÕES EM EXCEL
 
    LANDING PAGE 01
-   MAIN.JS — VERSÃO 1.3
+   MAIN.JS — VERSÃO 1.4
 
    JAVASCRIPT VANILLA
    CANVAS API
@@ -92,6 +92,26 @@
   function reducedMotion() {
     return motionPreference.matches;
   }
+
+  // Preferência explícita deste site, sem alterar a configuração do sistema.
+  let ambientChoice = null;
+  try {
+    const saved = localStorage.getItem("excel-ambient-motion");
+    if (saved === "on" || saved === "off") ambientChoice = saved;
+  } catch (_) { /* armazenamento indisponível */ }
+  function ambientEnabled() {
+    return ambientChoice === null ? !reducedMotion() : ambientChoice === "on";
+  }
+  function syncAmbient() {
+    document.documentElement.dataset.ambientMotion = ambientEnabled() ? "on" : "off";
+    document.dispatchEvent(new Event("excel-ambient-change"));
+  }
+  function toggleAmbient() {
+    ambientChoice = ambientEnabled() ? "off" : "on";
+    try { localStorage.setItem("excel-ambient-motion", ambientChoice); } catch (_) {}
+    syncAmbient();
+  }
+  motionPreference.addEventListener("change", syncAmbient);
 
   /* FORMATAÇÃO BRASILEIRA */
 
@@ -528,7 +548,7 @@
 
       createParticles();
 
-      drawParticles(reducedMotion() ? 0 : performance.now());
+      drawParticles(!ambientEnabled() ? 0 : performance.now());
     }
 
     /* FÍSICA SIMPLIFICADA */
@@ -722,7 +742,7 @@
     function animate(time) {
       frameId = null;
 
-      if (!isVisible || document.hidden || reducedMotion()) return;
+      if (!isVisible || document.hidden || !ambientEnabled()) return;
 
       const interval = 1000 / CONFIG.particles.fps;
 
@@ -762,7 +782,7 @@
     }
 
     function start() {
-      if (frameId !== null || !isVisible || document.hidden || reducedMotion())
+      if (frameId !== null || !isVisible || document.hidden || !ambientEnabled())
         return;
 
       lastFrame = 0;
@@ -854,11 +874,11 @@
 
     /* PREFERÊNCIAS DE ACESSIBILIDADE */
 
-    motionPreference.addEventListener(
-      "change",
+    document.addEventListener(
+      "excel-ambient-change",
 
       () => {
-        if (reducedMotion()) {
+        if (!ambientEnabled()) {
           stop();
 
           drawParticles(0); // composição estática, sem animação
@@ -898,7 +918,7 @@
     const gridSpeed = 4; // fundo mais lento que a curva
     let distance = 0, gridOffset = 0, previous = null, lastDraw = null, raf = null;
     let visible = true;
-    let paused = reducedMotion();
+    let paused = !ambientEnabled();
 
     // Ondas viajam para a esquerda: o ponto à direita recebe novos dados.
     // A tendência é normalizada na janela para não sair dos limites do SVG.
@@ -946,13 +966,13 @@
       raf = requestAnimationFrame(frame);
     }
     function sync() {
-      toggle.textContent = paused ? "Animar gráfico" : "Pausar gráfico";
-      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.textContent = paused ? "Ativar animações" : "Pausar animações";
+      toggle.title = "Controla gráfico, partículas e brilhos decorativos";
       if (!visible || document.hidden || paused) { stop(); return; }
       if (raf === null) raf = requestAnimationFrame(frame);
     }
     toggle.hidden = false;
-    toggle.addEventListener("click", () => { paused = !paused; sync(); });
+    toggle.addEventListener("click", toggleAmbient);
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -961,8 +981,8 @@
       observer.observe(svg);
     }
     document.addEventListener("visibilitychange", sync);
-    motionPreference.addEventListener("change", () => {
-      paused = reducedMotion();
+    document.addEventListener("excel-ambient-change", () => {
+      paused = !ambientEnabled();
       sync();
     });
     render();
@@ -1730,7 +1750,7 @@
              border-radius:5px;`,
     );
 
-    console.info("[Excel Landing] JavaScript V1.3 inicializado.", { movimentoReduzido: reducedMotion() });
+    console.info("[Excel Landing] JavaScript V1.4 inicializado.", { movimentoReduzido: reducedMotion() });
   }
 
   /* ======================================================
@@ -1743,6 +1763,7 @@
     if (document.documentElement.dataset.excelReady === "true") return;
 
     document.documentElement.dataset.excelReady = "true";
+    syncAmbient();
 
     initializeComponent(
       "Reveal Animations",
@@ -1820,7 +1841,7 @@
 
 /* ==========================================================
 
-   FIM DO MAIN.JS — VERSÃO 1.3
+   FIM DO MAIN.JS — VERSÃO 1.4
 
    LUKAS MARTINS
    LANDING PAGE 01 — EXCEL

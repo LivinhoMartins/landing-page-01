@@ -77,3 +77,10 @@
   .brief-content { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .site-nav.is-open { animation: none; } }
+
+/* V1.4 — centralização apenas na primeira dobra do celular. */
+@media (max-width: 767px) {
+  .hero-content { text-align: center; }
+  .hero-description { margin-inline: auto; }
+  .hero-actions, .hero-benefits { justify-content: center; }
+}

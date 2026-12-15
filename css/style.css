@@ -2498,3 +2498,22 @@ html.reveal-ready .hero-visual.is-visible .chart-line[data-effect="draw"] {
 .chart-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
 .chart-meta .chart-caption { margin: 0; }
 .chart-toggle { border: 0; background: transparent; color: var(--excel-green); font-size: .7rem; font-weight: 650; padding: 5px 2px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* V1.4 — controle explícito dos efeitos ambientais. */
+html[data-ambient-motion="off"] [data-effect="shine"]::after { animation: none !important; opacity: 0; }
+html[data-ambient-motion="off"] [data-effect="float"],
+html[data-ambient-motion="off"] .status-dot::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-ambient-motion="on"] [data-effect="shine"]::after {
+    opacity: 1; animation: shine-sweep-v12 4.8s ease-in-out infinite !important;
+  }
+  html[data-ambient-motion="on"] .status-dot::after {
+    animation: status-pulse 2.5s ease-out infinite !important;
+  }
+  html[data-ambient-motion="on"] [data-effect="float"] {
+    animation: floating 7s ease-in-out infinite !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-ambient-motion="on"] .floating-card { animation: none !important; }
+}

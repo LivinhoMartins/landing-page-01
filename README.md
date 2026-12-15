@@ -19,3 +19,7 @@ Na raiz do projeto, execute `python3 -m http.server 8000`. Na aba **Ports**, abr
 ## Licença
 
 O código inicial usa a licença MIT. Confira as permissões de uso de imagens e outros materiais antes de adicioná-los.
+
+## V1.4
+
+Centralização do hero no celular e controle persistente dos efeitos ambientais (gráfico, partículas e brilhos). Por padrão, respeita a preferência de movimento reduzido do sistema; o botão permite escolher outra configuração para este site.
