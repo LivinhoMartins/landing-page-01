@@ -34,3 +34,6 @@ Remove o halo verde externo do botão de orçamento no cabeçalho, preservando o
 
 ## V1.7
 Curadoria e otimização de imagens, favicon, retrato e capas conceituais identificadas como IA. Composição 3D na demonstração. Hero e JavaScript preservados. Originais e alternativas permanecem no ZIP anterior; apenas arquivos usados são incluídos nesta versão.
+
+## V1.8
+Remove a composição 3D da demonstração e seus arquivos não utilizados. Retrato original preservado sobre fundo cinza-claro uniforme, sem gradiente ou grade. Demais seções e JavaScript preservados.
