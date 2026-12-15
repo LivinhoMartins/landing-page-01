@@ -27,3 +27,7 @@ Centralização do hero no celular e controle persistente dos efeitos ambientais
 ## V1.5
 
 Marca e rodapé retornam ao topo real da página. O botão Solicitar orçamento permanece disponível no cabeçalho fixo também no celular e tablet; os atalhos fecham o menu aberto.
+
+## V1.6
+
+Remove o halo verde externo do botão de orçamento no cabeçalho, preservando o reflexo interno. Gráfico, partículas e brilhos começam ativos em cada carregamento; o controle de pausa vale para a página atual. As demais animações continuam respeitando a preferência de movimento reduzido.

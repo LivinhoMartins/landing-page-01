@@ -93,25 +93,21 @@
     return motionPreference.matches;
   }
 
-  // Preferência explícita deste site, sem alterar a configuração do sistema.
-  let ambientChoice = null;
-  try {
-    const saved = localStorage.getItem("excel-ambient-motion");
-    if (saved === "on" || saved === "off") ambientChoice = saved;
-  } catch (_) { /* armazenamento indisponível */ }
+  // V1.6 — efeitos ambientais ligados a cada carregamento.
+  // Pausar vale para a página atual; outras animações continuam
+  // respeitando a preferência de movimento reduzido do sistema.
+  let ambientChoice = true;
   function ambientEnabled() {
-    return ambientChoice === null ? !reducedMotion() : ambientChoice === "on";
+    return ambientChoice;
   }
   function syncAmbient() {
     document.documentElement.dataset.ambientMotion = ambientEnabled() ? "on" : "off";
     document.dispatchEvent(new Event("excel-ambient-change"));
   }
   function toggleAmbient() {
-    ambientChoice = ambientEnabled() ? "off" : "on";
-    try { localStorage.setItem("excel-ambient-motion", ambientChoice); } catch (_) {}
+    ambientChoice = !ambientChoice;
     syncAmbient();
   }
-  motionPreference.addEventListener("change", syncAmbient);
 
   /* FORMATAÇÃO BRASILEIRA */
 
@@ -1755,7 +1751,7 @@
              border-radius:5px;`,
     );
 
-    console.info("[Excel Landing] JavaScript V1.5 inicializado.", { movimentoReduzido: reducedMotion() });
+    console.info("[Excel Landing] JavaScript V1.6 inicializado.", { movimentoReduzido: reducedMotion() });
   }
 
   /* ======================================================

@@ -2517,3 +2517,10 @@ html[data-ambient-motion="off"] .status-dot::after { animation: none !important;
 @media (max-width: 767px) {
   html[data-ambient-motion="on"] .floating-card { animation: none !important; }
 }
+
+/* V1.6 — botão comercial do cabeçalho sem halo externo.
+   O reflexo interno e o indicador de foco permanecem intactos. */
+.header-cta.button-primary,
+.header-cta.button-primary:not(:disabled):hover {
+  box-shadow: none;
+}
