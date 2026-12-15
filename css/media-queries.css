@@ -103,3 +103,12 @@
   .brand-text small { font-size: .66rem; }
   .header-cta { max-width: 98px; font-size: .72rem; padding: 6px 8px; }
 }
+
+/* V1.7 — retrato e ilustração proporcionais. */
+@media (max-width: 1023px) {
+  .about-visual { width: min(100%, 480px); justify-self: center; min-height: 0; }
+}
+@media (max-width: 767px) {
+  .demo-art { height: clamp(150px, 49vw, 215px); margin: 16px auto 0; }
+  .about-visual { aspect-ratio: 6 / 5; }
+}

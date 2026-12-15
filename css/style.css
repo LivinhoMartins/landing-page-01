@@ -2524,3 +2524,24 @@ html[data-ambient-motion="off"] .status-dot::after { animation: none !important;
 .header-cta.button-primary:not(:disabled):hover {
   box-shadow: none;
 }
+
+/* V1.7 — ativos visuais: composição independente do hero. */
+.portfolio-image-label {
+  position: absolute; z-index: 1; bottom: 10px; left: 10px;
+  padding: 5px 9px; border-radius: 6px; background: #071810;
+  color: #fff; font-size: .68rem; line-height: 1.35;
+}
+.about-visual { isolation: isolate; min-height: 0; aspect-ratio: 6 / 5; }
+.about-visual img { width: 92%; height: 100%; max-height: none; object-fit: contain; object-position: center bottom; align-self: end; }
+.demo-art { position: relative; isolation: isolate; width: min(100%, 420px); height: 220px; margin-top: 22px; pointer-events: none; }
+.demo-art::before { content: ""; position: absolute; inset: 12% 8%; background: radial-gradient(ellipse, rgba(16,185,129,.13), transparent 72%); z-index: -1; }
+.demo-art img { position: absolute; object-fit: contain; height: auto; }
+.demo-art-main { width: 51%; left: 22%; bottom: 4%; z-index: 2; }
+.demo-art-chart { width: 32%; right: 0; bottom: 5%; z-index: 3; }
+.demo-art-auto { width: 28%; left: 0; top: 8%; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .demo-art img { transition: transform var(--transition-smooth); }
+  .demo-content:hover .demo-art-main { transform: translateY(-4px); }
+  .demo-content:hover .demo-art-chart { transform: translateY(-7px); }
+  .demo-content:hover .demo-art-auto { transform: translateY(-2px); }
+}
