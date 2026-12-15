@@ -23,3 +23,7 @@ O código inicial usa a licença MIT. Confira as permissões de uso de imagens e
 ## V1.4
 
 Centralização do hero no celular e controle persistente dos efeitos ambientais (gráfico, partículas e brilhos). Por padrão, respeita a preferência de movimento reduzido do sistema; o botão permite escolher outra configuração para este site.
+
+## V1.5
+
+Marca e rodapé retornam ao topo real da página. O botão Solicitar orçamento permanece disponível no cabeçalho fixo também no celular e tablet; os atalhos fecham o menu aberto.

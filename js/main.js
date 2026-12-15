@@ -2,7 +2,7 @@
    LUKAS MARTINS | SOLUÇÕES EM EXCEL
 
    LANDING PAGE 01
-   MAIN.JS — VERSÃO 1.4
+   MAIN.JS — VERSÃO 1.5
 
    JAVASCRIPT VANILLA
    CANVAS API
@@ -1232,6 +1232,11 @@
       );
     });
 
+    // Os atalhos fixos também fecham o menu, sem impedir a navegação nativa.
+    $$(".brand, .header-cta", header).forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
     document.addEventListener(
       "keydown",
 
@@ -1750,7 +1755,7 @@
              border-radius:5px;`,
     );
 
-    console.info("[Excel Landing] JavaScript V1.4 inicializado.", { movimentoReduzido: reducedMotion() });
+    console.info("[Excel Landing] JavaScript V1.5 inicializado.", { movimentoReduzido: reducedMotion() });
   }
 
   /* ======================================================
@@ -1841,7 +1846,7 @@
 
 /* ==========================================================
 
-   FIM DO MAIN.JS — VERSÃO 1.4
+   FIM DO MAIN.JS — VERSÃO 1.5
 
    LUKAS MARTINS
    LANDING PAGE 01 — EXCEL

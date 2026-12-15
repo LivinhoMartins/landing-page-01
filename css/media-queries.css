@@ -9,7 +9,7 @@
   html { scroll-padding-top: 82px; }
   .header-inner { min-height: 70px; position: relative; flex-wrap: nowrap; gap: 12px; }
   .brand { margin-right: auto; }
-  .header-cta { display: none; }
+  .header-cta { display: inline-flex; flex: 0 0 auto; min-height: 44px; padding: 8px 12px; }
   .menu-toggle { flex: 0 0 44px; width: 44px; height: 44px; }
   .site-nav { position: absolute; top: calc(100% + 8px); right: 0; width: min(280px,100%); max-height: calc(100dvh - 100px); overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px; background: white; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-large); }
   .site-nav.is-open { animation: menu-enter 320ms cubic-bezier(.22,1,.36,1) both; }
@@ -83,4 +83,23 @@
   .hero-content { text-align: center; }
   .hero-description { margin-inline: auto; }
   .hero-actions, .hero-benefits { justify-content: center; }
+}
+
+/* V1.5 — orçamento sempre disponível no cabeçalho mobile. */
+@media (max-width: 767px) {
+  .header-inner { gap: 8px; }
+  .header-inner .brand { flex: 0 1 auto; min-width: 0; gap: 7px; }
+  .brand-icon { flex-shrink: 0; }
+  .header-cta { max-width: 130px; font-size: .75rem; line-height: 1.2; padding: 7px 9px; }
+  .header-cta .icon { display: none; }
+  .menu-toggle { flex: 0 0 44px; }
+}
+@media (max-width: 420px) {
+  .header-inner { gap: 6px; }
+  .header-inner .brand { gap: 5px; }
+  .brand-icon { width: 32px; height: 32px; }
+  .brand-icon .icon { width: 20px; height: 20px; }
+  .brand-text strong { font-size: .82rem; }
+  .brand-text small { font-size: .66rem; }
+  .header-cta { max-width: 98px; font-size: .72rem; padding: 6px 8px; }
 }
