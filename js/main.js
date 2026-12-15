@@ -2,7 +2,7 @@
    LUKAS MARTINS | SOLUÇÕES EM EXCEL
 
    LANDING PAGE 01
-   MAIN.JS — VERSÃO 1.0
+   MAIN.JS — VERSÃO 1.3
 
    JAVASCRIPT VANILLA
    CANVAS API
@@ -528,7 +528,7 @@
 
       createParticles();
 
-      drawParticles(performance.now());
+      drawParticles(reducedMotion() ? 0 : performance.now());
     }
 
     /* FÍSICA SIMPLIFICADA */
@@ -739,7 +739,7 @@
           0.06,
         );
 
-        lastFrame = time - (elapsed % interval);
+        lastFrame = time;
 
         particles.forEach((particle) => {
           updateParticle(particle, dt);
@@ -861,7 +861,7 @@
         if (reducedMotion()) {
           stop();
 
-          ctx.clearRect(0, 0, width, height);
+          drawParticles(0); // composição estática, sem animação
         } else {
           resizeCanvas();
 
@@ -880,6 +880,94 @@
   /* ======================================================
        08. BARRA DE PROGRESSO DE ROLAGEM
     ====================================================== */
+
+  // V1.3 — gráfico em esteira contínua com grade em parallax.
+  function initLiveChart() {
+    const svg = $(".dashboard-chart");
+    if (!svg) return;
+    const line = $(".chart-line", svg);
+    const area = $(".chart-area", svg);
+    const tip = $(".chart-tip", svg);
+    const halo = $(".chart-halo", svg);
+    const grid = $(".chart-grid-moving", svg);
+    const toggle = $(".chart-toggle");
+    if (!line || !area || !tip || !halo || !grid || !toggle) return;
+
+    const endX = 290;
+    const speed = 13; // unidades SVG por segundo: ~22s para atravessar o gráfico
+    const gridSpeed = 4; // fundo mais lento que a curva
+    let distance = 0, gridOffset = 0, previous = null, lastDraw = null, raf = null;
+    let visible = true;
+    let paused = reducedMotion();
+
+    // Ondas viajam para a esquerda: o ponto à direita recebe novos dados.
+    // A tendência é normalizada na janela para não sair dos limites do SVG.
+    function sample(x) {
+      const t = x + distance;
+      const trend = 91 - 65 * x / endX;
+      return trend + 12 * Math.sin(t * Math.PI / 61)
+        + 5 * Math.sin(t * Math.PI / 24 + .8)
+        + 3 * Math.cos(t * Math.PI / 95);
+    }
+    function render() {
+      const points = [];
+      for (let i = 0; i <= 96; i++) {
+        const x = endX * i / 96;
+        points.push([x, clamp(sample(x), 9, 110)]);
+      }
+      const d = points.map(([x,y], i) =>
+        `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
+      line.setAttribute("d", d);
+      area.setAttribute("d", `${d} V120 H0 Z`);
+      grid.setAttribute("transform", `translate(${-gridOffset.toFixed(2)} 0)`);
+      const [x,y] = points[points.length - 1];
+      for (const dot of [tip, halo]) {
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y.toFixed(2));
+      }
+    }
+    function stop() {
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = previous = lastDraw = null;
+    }
+    function frame(now) {
+      raf = null;
+      if (!visible || document.hidden || paused) return;
+      if (previous !== null) {
+        const dt = Math.min((now - previous) / 1000, .1);
+        distance += dt * speed;
+        gridOffset = (gridOffset + dt * gridSpeed) % 40;
+      }
+      previous = now;
+      if (lastDraw === null || now - lastDraw >= 1000 / 30 - 1) {
+        render();
+        lastDraw = now;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      toggle.textContent = paused ? "Animar gráfico" : "Pausar gráfico";
+      toggle.setAttribute("aria-pressed", String(paused));
+      if (!visible || document.hidden || paused) { stop(); return; }
+      if (raf === null) raf = requestAnimationFrame(frame);
+    }
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => { paused = !paused; sync(); });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      });
+      observer.observe(svg);
+    }
+    document.addEventListener("visibilitychange", sync);
+    motionPreference.addEventListener("change", () => {
+      paused = reducedMotion();
+      sync();
+    });
+    render();
+    sync();
+  }
 
   function initScrollProgress() {
     const progress = document.createElement("div");
@@ -1642,7 +1730,7 @@
              border-radius:5px;`,
     );
 
-    console.info("[Excel Landing] JavaScript V1.0 inicializado.");
+    console.info("[Excel Landing] JavaScript V1.3 inicializado.", { movimentoReduzido: reducedMotion() });
   }
 
   /* ======================================================
@@ -1679,6 +1767,8 @@
 
       initParticleEngine,
     );
+
+    initializeComponent("Live SVG Chart", initLiveChart);
 
     initializeComponent(
       "Scroll Progress",
@@ -1730,7 +1820,7 @@
 
 /* ==========================================================
 
-   FIM DO MAIN.JS — VERSÃO 1.0
+   FIM DO MAIN.JS — VERSÃO 1.3
 
    LUKAS MARTINS
    LANDING PAGE 01 — EXCEL

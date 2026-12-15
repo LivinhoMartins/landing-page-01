@@ -2,13 +2,13 @@
 
 [**Acessar a landing page do Lukas Martins ↗**](https://livinhomartins.github.io/landing-page-01/)
 
-Esta é a primeira landing page do portfólio de Lukas Martins no 99Freelas. O projeto está em desenvolvimento e usa HTML, CSS e JavaScript puros, com estilos pensados primeiro para celular e adaptados para telas maiores.
+Esta é a primeira landing page do portfólio de Lukas Martins no 99Freelas. O projeto está em desenvolvimento e usa HTML, CSS e JavaScript puros, com estilos base e ajustes responsivos para celular, tablet e desktop.
 
 ## Estrutura do projeto
 
 - `index.html` — conteúdo e estrutura da página.
-- `css/style.css` — estilos base para celular.
-- `css/media-queries.css` — ajustes para telas maiores.
+- `css/style.css` — estilos base e identidade visual.
+- `css/media-queries.css` — ajustes por largura de tela.
 - `js/main.js` — interações da página.
 - `assets/imagens/` — imagens e orientações de uso.
 

@@ -23,7 +23,7 @@ img {
    LUKAS MARTINS | SOLUÇÕES EM EXCEL
 
    LANDING PAGE 01
-   STYLE.CSS — VERSÃO 1.0
+   STYLE.CSS — VERSÃO 1.2
 
    HTML5 + CSS3 + GRID + FLEXBOX + SVG
    Preparado para Canvas e JavaScript
@@ -2444,7 +2444,7 @@ html.reveal-ready .hero-visual.is-visible .chart-line[data-effect="draw"] {
   }
 
   .hero-canvas {
-    display: none;
+    display: block; /* pontos estáticos, sem movimento */
   }
 }
 
@@ -2471,3 +2471,30 @@ html.reveal-ready .hero-visual.is-visible .chart-line[data-effect="draw"] {
   .service-card:hover, .portfolio-card:hover, .process-card:hover,
   .button:not(:disabled):hover, .hero-visual:hover .hero-dashboard { transform: none; }
 }
+
+/* V1.2 — gráfico contínuo e acabamento do dashboard */
+.chart-halo { fill: #10b981; opacity: .17; }
+.chart-tip { fill: #107c41; stroke: #fff; stroke-width: 1.5; }
+.chart-caption { margin-top: 8px; color: var(--text-secondary); font-size: .68rem; }
+.dashboard-chart { overflow: hidden; }
+[data-effect="shine"]::after {
+  left: 0;
+  width: 48%;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.46), transparent);
+  animation: shine-sweep-v12 4.8s ease-in-out infinite;
+}
+@keyframes shine-sweep-v12 {
+  0%, 35% { transform: translateX(-180%) skewX(-25deg); }
+  70%, 100% { transform: translateX(340%) skewX(-25deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-effect="shine"]::after { animation: none; transform: none; opacity: .22; }
+  .hero-canvas { display: block; }
+}
+
+/* V1.3 — esteira de dados e controle de movimento */
+.chart-grid-moving { opacity: .55; stroke-dasharray: 2 4; }
+.chart-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+.chart-meta .chart-caption { margin: 0; }
+.chart-toggle { border: 0; background: transparent; color: var(--excel-green); font-size: .7rem; font-weight: 650; padding: 5px 2px; text-decoration: underline; text-underline-offset: 3px; }
