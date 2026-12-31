@@ -39,3 +39,7 @@ Curadoria e otimização de imagens, favicon, retrato e capas conceituais identi
 ## V1.8
 
 Remove a composição 3D da demonstração e seus arquivos não utilizados. Retrato original preservado sobre fundo cinza-claro uniforme, sem gradiente ou grade. Demais seções e JavaScript preservados.
+
+## V2.0 — Portfólio interativo
+
+Demonstrações HTML locais, com recortes dos valores salvos dos arquivos Excel originais. Sem fórmulas ou XLSX públicos, sem download, sem dependência do Google. Não são planilhas editáveis nem recalculam. Os arquivos originais ficam privados. WhatsApp restaurado. Para publicar, substitua os arquivos e adicione a pasta demonstracoes; remova imagens antigas não utilizadas. Teste no Codespaces antes de publicar.
